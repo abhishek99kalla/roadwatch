@@ -4,7 +4,7 @@
   "description": "RoadWatch – road damage reporting, map clusters, repair priority and admin panel",
   "main": "server.js",
   "private": true,
-  "engines": { "node": ">=20" },
+  "engines": { "node": "22.x" },
   "scripts": {
     "start": "node server.js",
     "seed": "node seed.js",

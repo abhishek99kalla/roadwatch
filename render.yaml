@@ -3,11 +3,15 @@ services:
     name: roadwatch
     runtime: node
     plan: free
-    buildCommand: npm install
+    buildCommand: npm ci
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
+      - key: NODE_ENV
+        value: production
       - key: SEED_DEMO
-        value: "true"
+        value: "false"
+      - key: SESSION_SECRET
+        generateValue: true
       - key: ADMIN_PASSWORD
         sync: false
