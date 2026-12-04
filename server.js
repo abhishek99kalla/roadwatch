@@ -1,4 +1,5 @@
 'use strict';
+const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const express = require('express');
@@ -237,6 +238,14 @@ app.delete('/api/admin/reports/:id', requireAdmin, (req, res) => {
   const info = db.prepare('DELETE FROM reports WHERE id = ?').run(Number(req.params.id));
   if (!info.changes) return res.status(404).json({ error: 'Report not found.' });
   res.json({ ok: true });
+});
+
+app.get('/map.html', (req, res) => {
+  const inPublic = path.join(__dirname, 'public', 'map.html');
+  const inRoot = path.join(__dirname, 'map.html');
+  if (fs.existsSync(inPublic)) return res.sendFile(inPublic);
+  if (fs.existsSync(inRoot)) return res.sendFile(inRoot);
+  res.status(404).send('map.html not found in public/ or project root.');
 });
 
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
