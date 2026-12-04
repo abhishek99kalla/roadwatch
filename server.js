@@ -241,11 +241,14 @@ app.delete('/api/admin/reports/:id', requireAdmin, (req, res) => {
 });
 
 app.get('/map.html', (req, res) => {
-  const inPublic = path.join(__dirname, 'public', 'map.html');
-  const inRoot = path.join(__dirname, 'map.html');
-  if (fs.existsSync(inPublic)) return res.sendFile(inPublic);
-  if (fs.existsSync(inRoot)) return res.sendFile(inRoot);
-  res.status(404).send('map.html not found in public/ or project root.');
+  const candidates = [
+    path.join(__dirname, 'public', 'public', 'map.html'),
+    path.join(__dirname, 'public', 'map.html'),
+    path.join(__dirname, 'map.html'),
+  ];
+  const found = candidates.find(p => fs.existsSync(p));
+  if (found) return res.sendFile(found);
+  res.status(404).send('map.html not found in public/public/, public/, or project root.');
 });
 
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
