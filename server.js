@@ -240,15 +240,25 @@ app.delete('/api/admin/reports/:id', requireAdmin, (req, res) => {
   res.json({ ok: true });
 });
 
-app.get('/map.html', (req, res) => {
+function resolveMapFile() {
   const candidates = [
-    path.join(__dirname, 'public', 'public', 'map.html'),
-    path.join(__dirname, 'public', 'map.html'),
-    path.join(__dirname, 'map.html'),
+    path.join(__dirname, 'public', 'public', 'map.html'), //[cite: 7]
+    path.join(__dirname, 'public', 'map.html'), //[cite: 6]
+    path.join(__dirname, 'map.html'), //[cite: 6]
   ];
-  const found = candidates.find(p => fs.existsSync(p));
+  return candidates.find(p => fs.existsSync(p));
+}
+
+app.get('/', (req, res, next) => {
+  const found = resolveMapFile();
   if (found) return res.sendFile(found);
-  res.status(404).send('map.html not found in public/public/, public/, or project root.');
+  next();
+});
+
+app.get('/map.html', (req, res) => {
+  const found = resolveMapFile();
+  if (found) return res.sendFile(found);
+  res.status(404).send('map.html not found in public/public/, public/, or project root.'); //[cite: 6, 7]
 });
 
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
