@@ -29,58 +29,63 @@
     top: 12px;
     left: 12px;
     z-index: 10;
-    width: min(380px, calc(100% - 24px));
+    width: min(310px, calc(100% - 24px));
     display: flex;
     flex-direction: column;
-    gap: 8px;
   }
   .search-box {
     background: var(--panel);
-    border-radius: 24px;
+    border-radius: 20px;
     box-shadow: var(--shadow);
     display: flex;
     align-items: center;
-    padding: 2px 12px;
-    border: 1px solid transparent;
+    height: 38px;
+    padding: 0 10px 0 14px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
     transition: box-shadow 0.2s, border-radius 0.2s;
   }
   .search-box.open {
-    border-radius: 16px 16px 0 0;
+    border-radius: 18px 18px 0 0;
     border-bottom: 1px solid var(--line);
   }
   #q {
     flex: 1;
+    min-width: 0;
     border: 0;
     background: transparent;
     color: var(--ink);
     font: inherit;
-    font-size: 15px;
-    padding: 10px 8px;
+    font-size: 13.5px;
+    padding: 6px 4px;
     outline: none;
   }
+  #q::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
   #q::placeholder { color: var(--muted); }
   .icon-btn {
     border: 0;
     background: transparent;
     color: var(--muted);
     cursor: pointer;
-    padding: 8px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
     border-radius: 50%;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
   }
   .icon-btn:hover { background: var(--hover); color: var(--ink); }
-  .icon-btn svg { width: 20px; height: 20px; fill: currentColor; }
+  .icon-btn svg { width: 17px; height: 17px; fill: currentColor; }
 
   #results-wrapper {
     background: var(--panel);
-    border-radius: 0 0 16px 16px;
+    border-radius: 0 0 18px 18px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    margin-top: -8px;
     overflow: hidden;
   }
-  #results-wrapper:empty { display: none; }
+  #results-wrapper[hidden] { display: none; }
   #results {
     list-style: none;
     margin: 0;
@@ -108,37 +113,7 @@
   #msg { padding: 12px 16px; color: var(--muted); font-size: 13px; }
   #msg[hidden] { display: none; }
 
-  /* Quick Category Chips */
-  #chips {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    scrollbar-width: none;
-  }
-  #chips::-webkit-scrollbar { display: none; }
-  .chip {
-    background: var(--panel);
-    color: var(--ink);
-    border: 0;
-    border-radius: 18px;
-    padding: 6px 14px;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 500;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
-    cursor: pointer;
-    white-space: nowrap;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    transition: background 0.15s;
-  }
-  .chip:hover { background: var(--hover); }
-  .chip.active { background: #e8f0fe; color: var(--accent); }
-
-  /* FIXED GEO-ANCHORED REPORT MARKERS + NUMBER BADGE (1-6) */
-  /* MapLibre anchors the exact tip of the pin (anchor: 'bottom') to the geographic [lng, lat] so it never drifts when panning/zooming */
+  /* Geo-anchored duplicate-cluster markers */
   .report-marker-root {
     position: relative;
     width: 0;
@@ -195,7 +170,6 @@
   }
 
   /* 3-TIER CRACK DANGER COLOR SYSTEM */
-  /* 1. Most Dangerous (Reports 5 - 6): Glowing Red */
   .sev-danger .report-pin-anchor {
     filter: drop-shadow(0 0 8px rgba(255, 23, 68, 0.95)) drop-shadow(0 0 14px rgba(213, 0, 0, 0.75));
     animation: dangerPulse 1.6s infinite ease-in-out;
@@ -213,7 +187,6 @@
     50% { filter: drop-shadow(0 0 14px rgba(255, 23, 68, 1)) drop-shadow(0 0 22px rgba(255, 23, 68, 0.85)); }
   }
 
-  /* 2. Moderate / Less Dangerous (Reports 3 - 4): Dark Orange */
   .sev-moderate .report-pin-anchor {
     filter: drop-shadow(0 2px 4px rgba(230, 81, 0, 0.55));
   }
@@ -224,7 +197,6 @@
     background: #e65100;
   }
 
-  /* 3. Normal / Minor Cracks (Reports 1 - 2): Yellow */
   .sev-normal .report-pin-anchor {
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
   }
@@ -236,20 +208,76 @@
     color: #1f2937;
   }
 
-  /* RIGHT SIDE: Crack Severity & Role Legend Panel */
-  #right-legend-panel {
+  /* RIGHT SIDE: Interactive Legend Toggle Icon & Collapsible Crack Severity Guide */
+  #right-legend-wrapper {
     position: absolute;
     top: 12px;
     right: 12px;
     z-index: 12;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  #legend-toggle-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: var(--panel);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: transform 0.18s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.18s ease;
+  }
+  #legend-toggle-btn:hover {
+    background: var(--hover);
+    color: var(--accent);
+    transform: scale(1.06);
+  }
+  #legend-toggle-btn[aria-expanded="true"] {
+    background: #e8f0fe;
+    color: var(--accent);
+    border-color: rgba(26, 115, 232, 0.35);
+  }
+  #legend-toggle-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+  .legend-status-dots {
+    position: absolute;
+    bottom: 5px;
+    display: flex;
+    gap: 2.5px;
+  }
+  .legend-status-dots span {
+    width: 4.5px;
+    height: 4.5px;
+    border-radius: 50%;
+  }
+  #right-legend-panel {
     background: var(--panel);
     border-radius: 12px;
-    box-shadow: var(--shadow);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
     padding: 12px 14px;
     width: 235px;
     display: flex;
     flex-direction: column;
     gap: 10px;
+    transform-origin: top right;
+    animation: legendPopIn 0.18s ease-out;
+  }
+  #right-legend-panel[hidden] {
+    display: none;
+  }
+  @keyframes legendPopIn {
+    from { opacity: 0; transform: scale(0.92) translateY(-4px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
   }
   #right-legend-panel h4 {
     margin: 0;
@@ -261,6 +289,24 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+  }
+  #close-legend-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #close-legend-btn:hover {
+    background: var(--hover);
+    color: var(--ink);
   }
   .legend-row {
     display: flex;
@@ -299,64 +345,6 @@
   .legend-desc {
     font-size: 11px;
     color: var(--muted);
-  }
-
-  /* Bottom-left Map Layers Card & Report Summary Pill */
-  #bottom-left-stack {
-    position: absolute;
-    bottom: 24px;
-    left: 12px;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  #report-legend {
-    background: var(--panel);
-    padding: 8px 12px;
-    border-radius: 10px;
-    box-shadow: var(--shadow);
-    font-size: 12px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  #report-legend b { color: #ff1744; font-size: 13px; }
-  #regen-reports {
-    border: 1px solid var(--line);
-    background: var(--hover);
-    color: var(--ink);
-    border-radius: 6px;
-    padding: 4px 8px;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  #regen-reports:hover { background: #e2e6ea; }
-
-  #layer-switcher {
-    background: var(--panel);
-    padding: 3px;
-    border-radius: 10px;
-    box-shadow: var(--shadow);
-    display: flex;
-    gap: 4px;
-    width: fit-content;
-  }
-  .layer-btn {
-    border: 0;
-    background: transparent;
-    color: var(--ink);
-    font: inherit;
-    font-size: 13px;
-    font-weight: 500;
-    padding: 7px 12px;
-    border-radius: 7px;
-    cursor: pointer;
-  }
-  .layer-btn[aria-pressed="true"] {
-    background: var(--accent);
-    color: #fff;
   }
 
   /* Bottom-right Controls: My Location + Zoom (+/-) */
@@ -488,7 +476,7 @@
 
   .maplibregl-ctrl-bottom-left { display: none !important; }
   @media (max-width: 720px) {
-    #right-legend-panel { top: auto; bottom: 118px; right: 12px; width: 205px; padding: 10px; }
+    #right-legend-panel { width: 210px; padding: 10px; }
     #place-card { width: calc(100% - 24px); bottom: 110px; }
   }
 </style>
@@ -500,7 +488,7 @@
 <!-- Top-Left Google Maps Style Search & Category Chips -->
 <div id="search-container">
   <div class="search-box" id="search-box">
-    <input id="q" type="search" placeholder="Search Ushagram, Burnpur, Durgapur, hotels..." autocomplete="off">
+    <input id="q" type="search" placeholder="Search streets, roads, landmarks, hotels..." autocomplete="off">
     <button id="clear-btn" class="icon-btn" type="button" title="Clear" hidden>
       <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
     </button>
@@ -509,57 +497,51 @@
     </button>
   </div>
 
-  <div id="results-wrapper">
+  <div id="results-wrapper" hidden>
     <div id="msg" hidden></div>
     <ul id="results"></ul>
   </div>
 
-  <div id="chips">
-    <button class="chip" data-query="hotel">🏨 Hotels</button>
-    <button class="chip" data-query="restaurant">🍽️ Restaurants</button>
-    <button class="chip" data-query="hospital">🏥 Hospitals</button>
-    <button class="chip" data-query="cafe">☕ Cafes</button>
-    <button class="chip" data-query="atm">🏧 ATMs</button>
-    <button class="chip" data-query="park">🌳 Parks</button>
-  </div>
 </div>
 
-<!-- RIGHT SIDE: Crack Severity Color Symbol & Role Guide -->
-<aside id="right-legend-panel" aria-label="Crack Severity Guide">
-  <h4>Crack Severity Guide</h4>
-  <div class="legend-row">
-    <span class="legend-dot red-glow"></span>
-    <div class="legend-text">
-      <span class="legend-role">Most Dangerous (5–6)</span>
-      <span class="legend-desc">Severe / critical road cracks</span>
-    </div>
-  </div>
-  <div class="legend-row">
-    <span class="legend-dot dark-orange"></span>
-    <div class="legend-text">
-      <span class="legend-role">Less Dangerous (3–4)</span>
-      <span class="legend-desc">Moderate surface damage</span>
-    </div>
-  </div>
-  <div class="legend-row">
-    <span class="legend-dot yellow-normal"></span>
-    <div class="legend-text">
-      <span class="legend-role">Normal / Minor (1–2)</span>
-      <span class="legend-desc">Low risk / hairline cracks</span>
-    </div>
-  </div>
-</aside>
+<!-- RIGHT SIDE: Interactive Icon & Collapsible Crack Severity Guide -->
+<div id="right-legend-wrapper">
+  <button id="legend-toggle-btn" type="button" title="Crack Severity Guide" aria-label="Toggle Crack Severity Guide" aria-expanded="false" aria-controls="right-legend-panel">
+    <svg viewBox="0 0 24 24" style="margin-top:-4px;"><path d="M11.99 18.54l-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27-7.38 5.74zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16z"/></svg>
+    <span class="legend-status-dots" aria-hidden="true">
+      <span style="background:#ff1744;"></span>
+      <span style="background:#e65100;"></span>
+      <span style="background:#eab308;"></span>
+    </span>
+  </button>
 
-<!-- Bottom-Left Report Legend + Map Style Switcher -->
-<div id="bottom-left-stack">
-  <div id="report-legend">
-    <span>📍 Total Reports: <b id="total-reports-count">0</b></span>
-    <button id="regen-reports" type="button" title="Randomize report counts (1-6)">↻ Refresh Counts</button>
-  </div>
-  <div id="layer-switcher" role="group" aria-label="Map layer">
-    <button class="layer-btn" data-mode="streets" aria-pressed="true">Default Map</button>
-    <button class="layer-btn" data-mode="satellite" aria-pressed="false">Satellite + Labels</button>
-  </div>
+  <aside id="right-legend-panel" aria-label="Crack Severity Guide" hidden>
+    <h4>
+      <span>Crack Severity Guide</span>
+      <button id="close-legend-btn" type="button" title="Close" aria-label="Close Crack Severity Guide">×</button>
+    </h4>
+    <div class="legend-row">
+      <span class="legend-dot red-glow"></span>
+      <div class="legend-text">
+        <span class="legend-role">Most Dangerous (5–6)</span>
+        <span class="legend-desc">Severe / critical road cracks</span>
+      </div>
+    </div>
+    <div class="legend-row">
+      <span class="legend-dot dark-orange"></span>
+      <div class="legend-text">
+        <span class="legend-role">Less Dangerous (3–4)</span>
+        <span class="legend-desc">Moderate surface damage</span>
+      </div>
+    </div>
+    <div class="legend-row">
+      <span class="legend-dot yellow-normal"></span>
+      <div class="legend-text">
+        <span class="legend-role">Normal / Minor (1–2)</span>
+        <span class="legend-desc">Low risk / hairline cracks</span>
+      </div>
+    </div>
+  </aside>
 </div>
 
 <!-- Bottom-Right My Location & Custom Zoom In / Out -->
@@ -609,39 +591,39 @@
     container: 'map',
     style: STYLE_URL,
     center: [87.12, 23.62],
-    zoom: 10.6,
+    zoom: 11,
     maxPitch: 60,
+    fadeDuration: 0,
     attributionControl: true
   });
 
-  var currentMode = 'streets';
+  var namedSymbolLayers = [];
 
-  /*
-   * FIXED GEOGRAPHIC COORDINATES FOR REPORTED LOCATIONS
-   * Because markers are bound directly to [lng, lat] with anchor: 'center' on a 0x0 root
-   * where the pin tip sits at (0,0), moving or zooming the map locks every pin strictly
-   * to its exact real-world spot without any drifting!
-   */
+  /* Crash & WebGL Context Guards */
+  var canvas = map.getCanvas();
+  canvas.addEventListener('webglcontextlost', function (e) {
+    e.preventDefault();
+    showToast('Graphics context paused. Restoring map...', 5000);
+  });
+  canvas.addEventListener('webglcontextrestored', function () {
+    applyGoogleMapsLook();
+    showToast('Map restored.', 2500);
+  });
+  map.on('error', function () {
+    showToast('Some map tiles or data failed to load. Retrying...', 3000);
+  });
+
+  /* Initial demo data mirrors the duplicate clusters in index.html. */
   var reportedPlaces = [
-    { name: 'Ushagram', area: 'Asansol, West Bengal', lng: 86.9936, lat: 23.6795 },
-    { name: 'Burnpur', area: 'Asansol, West Bengal', lng: 86.9388, lat: 23.6684 },
-    { name: 'Durgapur', area: 'Paschim Bardhaman, West Bengal', lng: 87.3119, lat: 23.5204 },
-    { name: 'Asansol Bazar', area: 'Asansol, West Bengal', lng: 86.9747, lat: 23.6889 },
-    { name: 'Raniganj', area: 'Paschim Bardhaman, West Bengal', lng: 87.1147, lat: 23.6223 },
-    { name: 'Kulti', area: 'Asansol, West Bengal', lng: 86.8511, lat: 23.7294 },
-    { name: 'Neamatpur', area: 'Asansol, West Bengal', lng: 86.8856, lat: 23.7145 },
-    { name: 'Benachity', area: 'Durgapur, West Bengal', lng: 87.2845, lat: 23.5532 },
-    { name: 'City Centre', area: 'Durgapur, West Bengal', lng: 87.3016, lat: 23.5385 },
-    { name: 'Andal', area: 'Paschim Bardhaman, West Bengal', lng: 87.1852, lat: 23.5754 },
-    { name: 'Barakar', area: 'Paschim Bardhaman, West Bengal', lng: 86.8185, lat: 23.7248 },
-    { name: 'Jamuria', area: 'Paschim Bardhaman, West Bengal', lng: 87.0772, lat: 23.7042 }
+    { id: 'A', name: 'Burnpur Road', defect: 'Pothole', reports: 5, area: 'Asansol, West Bengal', lng: 86.9190, lat: 23.6795 },
+    { id: 'B', name: 'GT Road', defect: 'Alligator crack', reports: 4, area: 'Asansol, West Bengal', lng: 86.9750, lat: 23.6860 },
+    { id: 'C', name: 'Ushagram Road', defect: 'Longitudinal crack', reports: 3, area: 'Asansol, West Bengal', lng: 86.9540, lat: 23.6730 },
+    { id: 'D', name: 'Court More Approach', defect: 'Pothole', reports: 6, area: 'Asansol, West Bengal', lng: 86.9660, lat: 23.6890 }
   ];
 
   var reportMarkers = [];
-
-  function randomCount1to6() {
-    return Math.floor(Math.random() * 6) + 1;
-  }
+  var pendingClusterId = null;
+  var activeClusterId = null;
 
   function getSeverityInfo(count) {
     if (count >= 5) {
@@ -675,16 +657,11 @@
     reportMarkers.forEach(function (m) { m.remove(); });
     reportMarkers = [];
 
-    var totalReports = 0;
-
     reportedPlaces.forEach(function (place) {
-      var count = randomCount1to6();
-      place.reports = count;
-      totalReports += count;
+      var count = place.reports;
 
       var sev = getSeverityInfo(count);
 
-      // 0x0 root locked at exact [lng, lat] so pin tip never shifts during pan/zoom
       var el = document.createElement('div');
       el.className = 'report-marker-root ' + sev.sevClass;
       el.title = place.name + ' — ' + count + ' reports (' + sev.roleLabel + ')';
@@ -697,17 +674,17 @@
           '</svg>' +
         '</div>' +
         '<div class="report-badge">' +
-          '<span>' + escapeHtml(place.name) + '</span>' +
+          '<span>Cluster ' + escapeHtml(place.id) + '</span>' +
           '<span class="count-num">' + count + '</span>' +
         '</div>';
 
       el.addEventListener('click', function (ev) {
         ev.stopPropagation();
-        map.flyTo({ center: [place.lng, place.lat], zoom: Math.max(map.getZoom(), 13), duration: 800 });
+        map.flyTo({ center: [place.lng, place.lat], zoom: Math.max(map.getZoom(), 13.5), duration: 700 });
         showPlaceCard(
           { lng: place.lng, lat: place.lat },
-          place.name,
-          sev.roleLabel,
+          'Cluster ' + place.id + ' · ' + place.name,
+          place.defect,
           place.area,
           count
         );
@@ -716,94 +693,100 @@
       var marker = new maplibregl.Marker({ element: el, anchor: 'center' })
         .setLngLat([place.lng, place.lat])
         .addTo(map);
+      marker.clusterId = place.id;
 
       reportMarkers.push(marker);
     });
-
-    document.getElementById('total-reports-count').textContent = totalReports;
+    fitClusterBounds();
   }
 
-  document.getElementById('regen-reports').addEventListener('click', function () {
-    renderReportMarkers();
-    showToast('Updated crack report numbers (1–6) & severity colors', 2500);
-  });
+  function fitClusterBounds() {
+    var container = map.getContainer();
+    if (reportedPlaces.length && map.isStyleLoaded() && container.clientWidth && container.clientHeight) {
+      var bounds = reportedPlaces.reduce(function (result, place) {
+        return [
+          [Math.min(result[0][0], place.lng), Math.min(result[0][1], place.lat)],
+          [Math.max(result[1][0], place.lng), Math.max(result[1][1], place.lat)]
+        ];
+      }, [[Infinity, Infinity], [-Infinity, -Infinity]]);
+      map.fitBounds(bounds, {
+        padding: 70,
+        maxZoom: 13,
+        duration: 0
+      });
+    }
+  }
 
-  /* 
-   * GOOGLE MAPS STYLE ENHANCEMENT
-   */
+  /* Show All Streets, Roads, Villages, Towns, and Landmarks Across India & West Bengal */
   function applyGoogleMapsLook() {
     var style = map.getStyle();
     if (!style || !style.layers) return;
 
-    if (!map.getSource('esri-satellite')) {
-      map.addSource('esri-satellite', {
-        type: 'raster',
-        tiles: [
-          'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
-        ],
-        tileSize: 256,
-        attribution: 'Esri World Imagery'
-      });
-    }
-
-    var firstSymbolId = null;
-    for (var i = 0; i < style.layers.length; i++) {
-      if (style.layers[i].type === 'symbol') {
-        firstSymbolId = style.layers[i].id;
-        break;
-      }
-    }
-
-    if (!map.getLayer('satellite-layer') && firstSymbolId) {
-      map.addLayer({
-        id: 'satellite-layer',
-        type: 'raster',
-        source: 'esri-satellite',
-        layout: { visibility: currentMode === 'satellite' ? 'visible' : 'none' }
-      }, firstSymbolId);
-    }
+    namedSymbolLayers = [];
 
     style.layers.forEach(function (l) {
       try {
         var srcLayer = l['source-layer'] || '';
-
-        if (l.type === 'fill' || l.type === 'background') {
-          if (currentMode === 'satellite' && l.id !== 'satellite-layer') {
-            map.setLayoutProperty(l.id, 'visibility', 'none');
-          } else if (l.id !== 'satellite-layer') {
-            map.setLayoutProperty(l.id, 'visibility', 'visible');
-          }
-        }
+        var maxZ = typeof l.maxzoom === 'number' ? l.maxzoom : 24;
 
         if (l.type === 'line' && srcLayer === 'transportation') {
           if (typeof l.minzoom === 'number' && l.minzoom > 10) {
-            map.setLayerZoomRange(l.id, 10, l.maxzoom || 24);
+            map.setLayerZoomRange(l.id, 10, maxZ);
           }
-          if (currentMode === 'streets' && /primary|trunk|motorway/i.test(l.id) && !/casing/i.test(l.id)) {
+          if (/primary|trunk|motorway/i.test(l.id) && !/casing/i.test(l.id)) {
             map.setPaintProperty(l.id, 'line-color', '#fcd667');
           }
         }
 
         if (l.type === 'symbol') {
+          var isShield = /shield|ref|motorway_junction|highway_num/i.test(l.id);
+          if (isShield) {
+            // Hide empty/duplicate highway number shield boxes during zoom
+            map.setLayoutProperty(l.id, 'visibility', 'none');
+            return;
+          }
+
           map.setLayoutProperty(l.id, 'visibility', 'visible');
+          namedSymbolLayers.push(l.id);
 
-          if (srcLayer === 'transportation_name' && typeof l.minzoom === 'number' && l.minzoom > 11) {
-            map.setLayerZoomRange(l.id, 11, l.maxzoom || 24);
+          // Only update text-field on layers that display place/road/POI names (never shield/ref boxes)
+          try {
+            var currentTextField = map.getLayoutProperty(l.id, 'text-field');
+            var tfStr = JSON.stringify(currentTextField || '');
+            if (currentTextField && tfStr.indexOf('ref') === -1 && (srcLayer === 'place' || srcLayer === 'poi' || srcLayer === 'transportation_name')) {
+              map.setLayoutProperty(l.id, 'text-field', [
+                'coalesce',
+                ['get', 'name:en'],
+                ['get', 'name'],
+                ['get', 'name:bn']
+              ]);
+            }
+          } catch (tfErr) {}
+
+          // Small street names and road names across India & West Bengal
+          if (srcLayer === 'transportation_name') {
+            var roadMin = typeof l.minzoom === 'number' ? Math.min(l.minzoom, 11.5) : 11.5;
+            map.setLayerZoomRange(l.id, roadMin, maxZ);
+            map.setLayoutProperty(l.id, 'text-optional', true);
+            map.setLayoutProperty(l.id, 'text-padding', 2);
+            map.setLayoutProperty(l.id, 'symbol-spacing', 280);
           }
+
+          // Landmarks, temples, mosques, churches, hospitals, schools, stations, and POIs
           if (srcLayer === 'poi') {
-            map.setLayerZoomRange(l.id, 12, l.maxzoom || 24);
-            map.setLayoutProperty(l.id, 'text-optional', false);
-          }
-          if (srcLayer === 'place' && typeof l.minzoom === 'number' && l.minzoom > 6) {
-            map.setLayerZoomRange(l.id, Math.max(2, l.minzoom - 3), l.maxzoom || 24);
+            var poiMin = typeof l.minzoom === 'number' ? Math.min(l.minzoom, 12) : 12;
+            map.setLayerZoomRange(l.id, poiMin, maxZ);
+            map.setLayoutProperty(l.id, 'text-optional', true);
+            map.setLayoutProperty(l.id, 'text-padding', 2);
+            map.setLayoutProperty(l.id, 'icon-optional', true);
           }
 
-          map.setLayoutProperty(l.id, 'text-padding', 1);
-
-          if (currentMode === 'satellite') {
-            map.setPaintProperty(l.id, 'text-color', '#ffffff');
-            map.setPaintProperty(l.id, 'text-halo-color', 'rgba(0,0,0,0.85)');
-            map.setPaintProperty(l.id, 'text-halo-width', 1.5);
+          // Villages, hamlets, suburbs, quarters, towns, cities, and states
+          if (srcLayer === 'place') {
+            var placeMin = typeof l.minzoom === 'number' ? Math.max(2, l.minzoom - 2) : 6;
+            map.setLayerZoomRange(l.id, placeMin, maxZ);
+            map.setLayoutProperty(l.id, 'text-optional', true);
+            map.setLayoutProperty(l.id, 'text-padding', 2);
           }
         }
       } catch (e) {}
@@ -815,29 +798,48 @@
     if (!reportMarkers.length) {
       renderReportMarkers();
     }
+    if (pendingClusterId) focusCluster(pendingClusterId);
   });
 
-  // Layer Switcher
-  var layerBtns = document.querySelectorAll('.layer-btn');
-  layerBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      currentMode = btn.dataset.mode;
-      layerBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-      map.setStyle(STYLE_URL);
-    });
+  /* Interactive Crack Severity Guide Toggle */
+  var legendToggleBtn = document.getElementById('legend-toggle-btn');
+  var rightLegendPanel = document.getElementById('right-legend-panel');
+  var closeLegendBtn = document.getElementById('close-legend-btn');
+
+  function setLegendOpen(open) {
+    rightLegendPanel.hidden = !open;
+    legendToggleBtn.setAttribute('aria-expanded', String(open));
+  }
+
+  legendToggleBtn.addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    setLegendOpen(rightLegendPanel.hidden);
+  });
+
+  closeLegendBtn.addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    setLegendOpen(false);
+  });
+
+  rightLegendPanel.addEventListener('click', function (ev) {
+    ev.stopPropagation();
+  });
+
+  document.addEventListener('click', function () {
+    if (!rightLegendPanel.hidden) {
+      setLegendOpen(false);
+    }
   });
 
   // Zoom In / Zoom Out buttons
   document.getElementById('zoom-in').addEventListener('click', function () {
-    map.zoomIn({ duration: 300 });
+    map.zoomIn({ duration: 250 });
   });
   document.getElementById('zoom-out').addEventListener('click', function () {
-    map.zoomOut({ duration: 300 });
+    map.zoomOut({ duration: 250 });
   });
 
-  /*
-   * CLICK ANY PLACE OR STREET ON THE MAP
-   */
+  /* Click Any Place, Landmark, or Street on the Map */
   var activePin = null;
   var placeCard = document.getElementById('place-card');
   var placeTitle = document.getElementById('place-title');
@@ -845,6 +847,7 @@
   var placeReportPill = document.getElementById('place-report-pill');
   var placeAddr = document.getElementById('place-addr');
   var placeCoords = document.getElementById('place-coords');
+  var revController = null;
 
   document.getElementById('close-card').addEventListener('click', function () {
     placeCard.hidden = true;
@@ -853,30 +856,36 @@
 
   function showPlaceCard(lngLat, title, category, knownAddress, reportCount) {
     if (activePin) activePin.remove();
+    if (revController) revController.abort();
 
-    var count = typeof reportCount === 'number' ? reportCount : randomCount1to6();
-    var sev = getSeverityInfo(count);
+    var hasReport = typeof reportCount === 'number';
+    var sev = hasReport ? getSeverityInfo(reportCount) : null;
 
-    if (typeof reportCount !== 'number') {
-      activePin = new maplibregl.Marker({ color: sev.pinColor, anchor: 'bottom' })
+    if (!hasReport) {
+      activePin = new maplibregl.Marker({ color: '#1a73e8', anchor: 'bottom' })
         .setLngLat(lngLat)
         .addTo(map);
     }
 
     placeTitle.textContent = title || 'Dropped Pin';
-    placeCategory.textContent = category || sev.roleLabel;
+    placeCategory.textContent = category || (sev ? sev.roleLabel : 'Place');
 
-    placeReportPill.className = sev.pillClass;
-    placeReportPill.textContent = '📋 ' + count + (count === 1 ? ' Report' : ' Reports') + ' — ' + sev.roleLabel;
-    placeReportPill.hidden = false;
+    if (hasReport) {
+      placeReportPill.className = sev.pillClass;
+      placeReportPill.textContent = '📋 ' + reportCount + (reportCount === 1 ? ' Report' : ' Reports') + ' — ' + sev.roleLabel;
+      placeReportPill.hidden = false;
+    } else {
+      placeReportPill.hidden = true;
+    }
 
     placeAddr.textContent = knownAddress || 'Finding full street address...';
     placeCoords.textContent = lngLat.lat.toFixed(6) + ', ' + lngLat.lng.toFixed(6);
     placeCard.hidden = false;
 
     if (!knownAddress) {
-      fetch(PHOTON_REV + '?lat=' + lngLat.lat + '&lon=' + lngLat.lng)
-        .then(function (r) { return r.json(); })
+      revController = new AbortController();
+      fetch(PHOTON_REV + '?lat=' + lngLat.lat + '&lon=' + lngLat.lng, { signal: revController.signal })
+        .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
           if (d && d.features && d.features.length > 0) {
             var p = d.features[0].properties || {};
@@ -889,46 +898,110 @@
             placeAddr.textContent = 'No street address recorded here';
           }
         })
-        .catch(function () {
-          placeAddr.textContent = 'Address lookup offline';
+        .catch(function (err) {
+          if (err && err.name !== 'AbortError') {
+            placeAddr.textContent = 'Address lookup unavailable';
+          }
         });
     }
   }
 
-  map.on('mousemove', function (e) {
-    var features = map.queryRenderedFeatures(e.point);
-    var hasNamedFeature = features.some(function (f) {
-      return f.layer.type === 'symbol' && f.properties && (f.properties.name || f.properties['name:en']);
-    });
-    map.getCanvas().style.cursor = hasNamedFeature ? 'pointer' : '';
-  });
+  function focusCluster(id) {
+    var place = reportedPlaces.find(function (item) { return item.id === id; });
+    var marker = reportMarkers.find(function (item) { return item.clusterId === id; });
+    if (!place || !marker) {
+      pendingClusterId = id;
+      return;
+    }
+    pendingClusterId = null;
+    activeClusterId = id;
+    map.resize();
+    map.flyTo({ center: [place.lng, place.lat], zoom: 16, duration: 700 });
+    showPlaceCard(
+      { lng: place.lng, lat: place.lat },
+      'Cluster ' + place.id + ' · ' + place.name,
+      place.defect,
+      place.area,
+      place.reports
+    );
+  }
 
-  map.on('click', function (e) {
-    var features = map.queryRenderedFeatures(e.point);
-    var clickedPOI = features.find(function (f) {
-      return f.layer.type === 'symbol' && f.properties && (f.properties.name || f.properties['name:en']);
-    });
+  window.addEventListener('message', function (event) {
+    var sameOrigin = event.origin === location.origin ||
+      (location.protocol === 'file:' && event.origin === 'null');
+    if (event.source !== window.parent || !sameOrigin || !event.data) return;
 
-    if (clickedPOI) {
-      var p = clickedPOI.properties;
-      var name = p['name:en'] || p.name;
-      var cat = (p.subclass || p.class || 'Place').replace(/_/g, ' ');
-      showPlaceCard(e.lngLat, name, cat, null, null);
-    } else {
-      showPlaceCard(e.lngLat, null, 'Checked Road Spot', null, null);
+    if (event.data.type === 'set-clusters' && Array.isArray(event.data.clusters)) {
+      var clusters = event.data.clusters.filter(function (cluster) {
+        return cluster && /^[A-D]$/.test(cluster.id) &&
+          typeof cluster.road === 'string' && typeof cluster.defect === 'string' &&
+          typeof cluster.area === 'string' && Number.isFinite(cluster.lat) &&
+          Number.isFinite(cluster.lng) && cluster.lat >= -90 && cluster.lat <= 90 &&
+          cluster.lng >= -180 && cluster.lng <= 180 &&
+          Number.isInteger(cluster.reports) && cluster.reports > 0;
+      });
+      if (!clusters.length) return;
+      reportedPlaces = clusters.map(function (cluster) {
+        return {
+          id: cluster.id,
+          name: cluster.road,
+          defect: cluster.defect,
+          reports: cluster.reports,
+          area: cluster.area,
+          lat: cluster.lat,
+          lng: cluster.lng
+        };
+      });
+      if (map.isStyleLoaded()) renderReportMarkers();
+      if (pendingClusterId) focusCluster(pendingClusterId);
+    } else if (event.data.type === 'select-cluster' && /^[A-D]$/.test(event.data.id)) {
+      focusCluster(event.data.id);
+    } else if (event.data.type === 'resize') {
+      map.resize();
+      if (pendingClusterId) focusCluster(pendingClusterId);
+      else if (!activeClusterId) fitClusterBounds();
     }
   });
 
-  /*
-   * SEARCH & CATEGORY CHIPS
-   */
+  function findNamedFeatureAt(point) {
+    if (!namedSymbolLayers.length) return null;
+    try {
+      var features = map.queryRenderedFeatures(point, { layers: namedSymbolLayers });
+      return features.find(function (f) {
+        return f.properties && (f.properties.name || f.properties['name:en']);
+      }) || null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  map.on('mousemove', function (e) {
+    var hit = findNamedFeatureAt(e.point);
+    map.getCanvas().style.cursor = hit ? 'pointer' : '';
+  });
+
+  map.on('click', function (e) {
+    var clickedPOI = findNamedFeatureAt(e.point);
+    if (clickedPOI) {
+      var p = clickedPOI.properties;
+      var name = p['name:en'] || p.name;
+      var cat = (p.subclass || p.class || 'Landmark / Road').replace(/_/g, ' ');
+      showPlaceCard(e.lngLat, name, cat, null, null);
+    } else {
+      showPlaceCard(e.lngLat, null, 'Selected Location', null, null);
+    }
+  });
+
+  /* Search & Category Chips */
   var input = document.getElementById('q');
   var searchBox = document.getElementById('search-box');
+  var resultsWrapper = document.getElementById('results-wrapper');
   var resultsList = document.getElementById('results');
   var msgEl = document.getElementById('msg');
   var clearBtn = document.getElementById('clear-btn');
   var searchTimer;
   var searchSeq = 0;
+  var searchController = null;
 
   function uniq(arr) {
     var res = [];
@@ -946,12 +1019,13 @@
 
   function updateSearchBoxRadius() {
     var hasContent = !msgEl.hidden || resultsList.children.length > 0;
+    resultsWrapper.hidden = !hasContent;
     searchBox.classList.toggle('open', hasContent);
   }
 
   function parsePhotonFeature(f) {
     var p = f.properties || {};
-    var c = f.geometry.coordinates;
+    var c = (f.geometry && f.geometry.coordinates) || [0, 0];
     var street = [p.housenumber, p.street].filter(Boolean).join(' ');
     var title = p.name || street || p.city || p.state || p.country || 'Place';
     var sub = uniq([p.name ? street : '', p.district, p.city, p.state, p.country])
@@ -964,6 +1038,9 @@
 
   function runSearch(query) {
     var seq = ++searchSeq;
+    if (searchController) searchController.abort();
+    searchController = new AbortController();
+
     setStatus('Searching...');
     resultsList.innerHTML = '';
 
@@ -983,18 +1060,18 @@
     });
 
     var center = map.getCenter();
-    var url = PHOTON_API + '?limit=10&lang=en&lat=' + center.lat.toFixed(4) + '&lon=' + center.lng.toFixed(4) + '&q=' + encodeURIComponent(query);
+    var url = PHOTON_API + '?limit=12&lang=en&lat=' + center.lat.toFixed(4) + '&lon=' + center.lng.toFixed(4) + '&q=' + encodeURIComponent(query);
 
-    fetch(url)
-      .then(function (r) { return r.json(); })
+    fetch(url, { signal: searchController.signal })
+      .then(function (r) { return r.ok ? r.json() : { features: [] }; })
       .then(function (data) {
         if (seq !== searchSeq) return;
         var remoteItems = (data.features || []).map(parsePhotonFeature);
         var combined = localMatches.concat(remoteItems);
 
         if (!combined.length) {
-          return fetch(NOMINATIM_API + 'search?format=jsonv2&limit=8&q=' + encodeURIComponent(query))
-            .then(function (r) { return r.json(); })
+          return fetch(NOMINATIM_API + 'search?format=jsonv2&limit=8&q=' + encodeURIComponent(query), { signal: searchController.signal })
+            .then(function (r) { return r.ok ? r.json() : []; })
             .then(function (nomItems) {
               if (seq !== searchSeq) return;
               var items = nomItems.map(function (it) {
@@ -1014,19 +1091,15 @@
           renderResults(combined);
         }
       })
-      .catch(function () {
+      .catch(function (err) {
+        if (err && err.name === 'AbortError') return;
         if (seq === searchSeq) {
           if (localMatches.length) renderResults(localMatches);
-          else setStatus('Search failed. Check your internet connection.');
+          else setStatus('Search failed. Check your connection.');
         }
       });
   }
 
-  var categoryMarkers = [];
-  function clearCategoryMarkers() {
-    categoryMarkers.forEach(function (m) { m.remove(); });
-    categoryMarkers = [];
-  }
 
   function renderResults(items) {
     resultsList.innerHTML = '';
@@ -1050,9 +1123,9 @@
         resultsList.innerHTML = '';
         updateSearchBoxRadius();
         if (it.bbox && (it.bbox[0] !== it.bbox[2] || it.bbox[1] !== it.bbox[3])) {
-          map.fitBounds([[it.bbox[0], it.bbox[1]], [it.bbox[2], it.bbox[3]]], { padding: 60, maxZoom: 15, duration: 1000 });
+          map.fitBounds([[it.bbox[0], it.bbox[1]], [it.bbox[2], it.bbox[3]]], { padding: 60, maxZoom: 16, duration: 800 });
         } else {
-          map.flyTo({ center: [it.lon, it.lat], zoom: 15, duration: 1000 });
+          map.flyTo({ center: [it.lon, it.lat], zoom: 16, duration: 800 });
         }
         showPlaceCard({ lng: it.lon, lat: it.lat }, it.rawTitle || it.title, it.category, it.sub || it.title, it.reports || null);
       });
@@ -1075,6 +1148,7 @@
     clearBtn.hidden = !q;
     if (q.length < 2) {
       searchSeq++;
+      if (searchController) searchController.abort();
       resultsList.innerHTML = '';
       setStatus('');
       return;
@@ -1100,53 +1174,9 @@
     clearBtn.hidden = true;
     resultsList.innerHTML = '';
     setStatus('');
-    clearCategoryMarkers();
-    document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
   });
 
-  document.querySelectorAll('.chip').forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      var wasActive = chip.classList.contains('active');
-      document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
-      clearCategoryMarkers();
-
-      if (wasActive) {
-        input.value = '';
-        clearBtn.hidden = true;
-        resultsList.innerHTML = '';
-        setStatus('');
-        return;
-      }
-
-      chip.classList.add('active');
-      var q = chip.dataset.query;
-      input.value = q;
-      clearBtn.hidden = false;
-
-      var c = map.getCenter();
-      fetch(PHOTON_API + '?limit=15&lang=en&lat=' + c.lat.toFixed(4) + '&lon=' + c.lng.toFixed(4) + '&q=' + encodeURIComponent(q))
-        .then(function (r) { return r.json(); })
-        .then(function (data) {
-          var items = (data.features || []).map(parsePhotonFeature);
-          renderResults(items);
-          items.forEach(function (it) {
-            var m = new maplibregl.Marker({ color: '#1a73e8', scale: 0.85, anchor: 'bottom' })
-              .setLngLat([it.lon, it.lat])
-              .addTo(map);
-            m.getElement().style.cursor = 'pointer';
-            m.getElement().addEventListener('click', function (ev) {
-              ev.stopPropagation();
-              showPlaceCard({ lng: it.lon, lat: it.lat }, it.title, it.category, it.sub || it.title, null);
-            });
-            categoryMarkers.push(m);
-          });
-        });
-    });
-  });
-
-  /*
-   * USE MY LOCATION
-   */
+  /* Use My Location */
   var locBtn = document.getElementById('loc-btn');
   var meMarker = null;
 
@@ -1164,7 +1194,7 @@
         var dot = document.createElement('div');
         dot.className = 'me-dot';
         meMarker = new maplibregl.Marker({ element: dot, anchor: 'center' }).setLngLat(lngLat).addTo(map);
-        map.flyTo({ center: lngLat, zoom: 15, duration: 1400 });
+        map.flyTo({ center: lngLat, zoom: 15, duration: 1200 });
         showPlaceCard({ lng: lngLat[0], lat: lngLat[1] }, 'Your Current Location', 'GPS Position', null, null);
       },
       function (err) {
