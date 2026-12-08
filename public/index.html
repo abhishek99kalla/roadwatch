@@ -13,15 +13,29 @@
 :root{--navy:#142d36;--teal:#18766d;--bg:#f3f6f6;--ink:#1b3037;--muted:#687b80;--line:#dce5e5;--red:#c64e48;--amber:#b77b20;--green:#247d5b;--card:#fff}
 .map-embed{display:block;width:100%;height:min(68vh,720px);min-height:520px;border:0;border-radius:13px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;min-height:100vh}.top{background:var(--navy);color:#fff;padding:20px 22px 16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:#1e766e;display:grid;place-items:center;font-size:24px}.brand h1{font-size:22px;margin:0;letter-spacing:.3px}.brand p{margin:2px 0 0;color:#bad0d1;font-size:12px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.pill{font-size:11px;border-radius:30px;padding:5px 9px;background:#234d4a;color:#b9f0d4;border:1px solid #39756c;white-space:nowrap}.subtitle{margin:16px 0 0;color:#d6e4e4;font-size:13px}.nav{display:flex;gap:7px;overflow:auto;padding:12px 0 0;scrollbar-width:none}.nav button{border:1px solid #476169;background:transparent;color:#e1eded;border-radius:9px;padding:9px 12px;white-space:nowrap;font-size:13px}.nav button.active{background:#fff;color:var(--navy);border-color:#fff;font-weight:700}.main{padding:22px}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}.pagehead h2{font-size:23px;margin:0}.pagehead p{color:var(--muted);margin:4px 0 0;font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px}.stat .label{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:28px;margin-top:5px}.stat small{color:var(--muted)}.card{margin-bottom:14px}.card h3{font-size:15px;margin:0 0 12px}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}.tag{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#e8f2ef;color:#276c59}.tag.high{background:#fae9e7;color:#a43c36}.tag.medium{background:#fff2db;color:#946313}.tag.low{background:#e7f3eb;color:#26704e}.list{display:grid;gap:9px}.incident{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff}.incident strong{font-size:14px}.bar{height:8px;border-radius:20px;background:#e8eeee;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;border-radius:20px;background:var(--teal)}label{display:block;font-size:12px;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cfdada;border-radius:9px;background:#fff;color:var(--ink);outline-color:var(--teal)}textarea{min-height:90px;resize:vertical}.btn{border:0;background:var(--teal);color:#fff;border-radius:9px;padding:11px 15px;font-weight:700}.btn.secondary{background:#e9f0ef;color:var(--ink);border:1px solid var(--line)}.btn.full{width:100%;margin-top:14px}.upload{border:1.5px dashed #a9bdbc;border-radius:12px;padding:18px;text-align:center;background:#f8fbfa}.upload input{margin-top:10px}.preview{max-width:100%;max-height:260px;border-radius:10px;margin-top:10px;display:none}.result{background:#f0f7f5;border:1px solid #d3e7df;border-radius:12px;padding:14px;margin-top:13px}.mapfake{height:275px;border-radius:13px;position:relative;overflow:hidden;background-color:#e6eeea;background-image:linear-gradient(35deg,transparent 47%,#fff 48%,#fff 51%,transparent 52%),linear-gradient(110deg,transparent 46%,#fff 47%,#fff 50%,transparent 51%),linear-gradient(0deg,transparent 48%,#cbd9d2 49%,#cbd9d2 51%,transparent 52%);background-size:180px 140px,220px 170px,100% 100%;border:1px solid var(--line)}.pin{position:absolute;width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#c94e48;border:3px solid #fff;box-shadow:0 2px 6px #0003}.pin:after{content:"";position:absolute;width:7px;height:7px;background:white;border-radius:50%;top:7px;left:7px}.pin.p2{background:#c18a2d}.pin.p3{background:#27856a}.maplabel{position:absolute;transform:rotate(0);background:#fff;padding:4px 7px;border-radius:6px;font-size:10px;box-shadow:0 1px 4px #0002}.steps{display:flex;flex-wrap:wrap;gap:7px}.step{background:#edf2f1;padding:7px 9px;border-radius:8px;font-size:11px;color:#52676a}.step.done{background:#e3f2eb;color:#226b4c}.footer{padding:15px 22px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);text-align:center}.hidden{display:none!important}.notice{padding:11px;border-radius:9px;background:#fff5df;color:#795a1c;font-size:12px;margin-bottom:14px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;min-height:100vh}.top{background:var(--navy);color:#fff;padding:20px 22px 16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:#1e766e;display:grid;place-items:center;font-size:24px}.brand h1{font-size:22px;margin:0;letter-spacing:.3px}.brand p{margin:2px 0 0;color:#bad0d1;font-size:12px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.pill{font-size:11px;border-radius:30px;padding:5px 9px;background:#234d4a;color:#b9f0d4;border:1px solid #39756c;white-space:nowrap}.subtitle{margin:16px 0 0;color:#d6e4e4;font-size:13px}.nav{display:flex;gap:7px;overflow:auto;padding:12px 0 0;scrollbar-width:none}.nav button{border:1px solid #476169;background:transparent;color:#e1eded;border-radius:9px;padding:9px 12px;white-space:nowrap;font-size:13px}.nav button.active{background:#fff;color:var(--navy);border-color:#fff;font-weight:700}.main{padding:22px}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}.pagehead h2{font-size:23px;margin:0}.pagehead p{color:var(--muted);margin:4px 0 0;font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px}.stat .label{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:28px;margin-top:5px}.stat small{color:var(--muted)}.card{margin-bottom:14px}.card h3{font-size:15px;margin:0 0 12px}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}.tag{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#e8f2ef;color:#276c59}.tag.high{background:#fae9e7;color:#a43c36}.tag.medium{background:#fff2db;color:#946313}.tag.low{background:#e7f3eb;color:#26704e}.list{display:grid;gap:9px}.incident{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff}.incident strong{font-size:14px}.bar{height:8px;border-radius:20px;background:#e8eeee;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;border-radius:20px;background:var(--teal)}label{display:block;font-size:12px;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cfdada;border-radius:9px;background:#fff;color:var(--ink);outline-color:var(--teal)}textarea{min-height:90px;resize:vertical}.btn{border:0;background:var(--teal);color:#fff;border-radius:9px;padding:11px 15px;font-weight:700}.btn.secondary{background:#e9f0ef;color:var(--ink);border:1px solid var(--line)}.btn.full{width:100%;margin-top:14px}.upload{border:1.5px dashed #a9bdbc;border-radius:12px;padding:18px;text-align:center;background:#f8fbfa}.upload input{margin-top:10px}.preview{max-width:100%;max-height:260px;border-radius:10px;margin-top:10px;display:none}.result{background:#f0f7f5;border:1px solid #d3e7df;border-radius:12px;padding:14px;margin-top:13px}.error-box{background:#fae9e7;border:1px solid #ecc6c2;color:#a43c36;border-radius:10px;padding:10px 12px;font-size:12px;margin-top:12px}.admin-login-box{max-width:420px;margin:12px auto;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:22px}.mapfake{height:275px;border-radius:13px;position:relative;overflow:hidden;background-color:#e6eeea;background-image:linear-gradient(35deg,transparent 47%,#fff 48%,#fff 51%,transparent 52%),linear-gradient(110deg,transparent 46%,#fff 47%,#fff 50%,transparent 51%),linear-gradient(0deg,transparent 48%,#cbd9d2 49%,#cbd9d2 51%,transparent 52%);background-size:180px 140px,220px 170px,100% 100%;border:1px solid var(--line)}.pin{position:absolute;width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#c94e48;border:3px solid #fff;box-shadow:0 2px 6px #0003}.pin:after{content:"";position:absolute;width:7px;height:7px;background:white;border-radius:50%;top:7px;left:7px}.pin.p2{background:#c18a2d}.pin.p3{background:#27856a}.maplabel{position:absolute;transform:rotate(0);background:#fff;padding:4px 7px;border-radius:6px;font-size:10px;box-shadow:0 1px 4px #0002}.steps{display:flex;flex-wrap:wrap;gap:7px}.step{background:#edf2f1;padding:7px 9px;border-radius:8px;font-size:11px;color:#52676a}.step.done{background:#e3f2eb;color:#226b4c}.footer{padding:15px 22px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);text-align:center}.hidden{display:none!important}.notice{padding:11px;border-radius:9px;background:#fff5df;color:#795a1c;font-size:12px;margin-bottom:14px}
 @media(max-width:760px){.main{padding:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.pagehead h2{font-size:20px}.top{padding:16px}.stat strong{font-size:25px}}
 @media(max-width:380px){.grid{gap:8px}.stat{padding:12px}.stat strong{font-size:22px}}
+
+.inc-meta{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#f8fbfa}
+.thumb-box{width:46px;height:36px;border-radius:6px;background:#222c30;border:1px solid #44565d;display:grid;place-items:center;color:#e6d88a;font-size:9px;font-weight:700;flex-shrink:0;overflow:hidden;position:relative}
+.thumb-box:before{content:"";position:absolute;width:22px;height:9px;border-radius:50%;background:#0d1316;top:16px}
+.check-row{display:flex;align-items:center;gap:9px;margin-top:13px;font-size:13px;font-weight:500;cursor:pointer}
+.check-row input[type="checkbox"]{width:16px;height:16px;margin:0;accent-color:var(--teal);cursor:pointer}
+.reports-wrap{overflow-x:auto}
+.reports-table{width:100%;border-collapse:collapse;font-size:13px}
+.reports-table th{text-align:left;color:var(--muted);font-size:12px;font-weight:700;padding:8px 8px;border-bottom:1px solid var(--line)}
+.reports-table td{padding:9px 8px;border-bottom:1px solid #eef3f3;vertical-align:middle}
+.reports-table tr:last-child td{border-bottom:none}
+.del-btn{background:#c64e48;color:#fff;border:0;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:700}
+.del-btn:hover{background:#a93c36}
+
 </style>
 </head>
 <body>
 <div class="shell">
 <header class="top">
- <div class="topline"><div class="brand"><div class="logo">🛣️</div><div><h1>ROADWATCH</h1><p>AI-powered civic road monitoring</p></div></div><span class="pill">● INTERACTIVE DEMO</span></div>
+ <div class="topline"><div class="brand"><div class="logo">🛣️</div><div><h1>ROADWATCH</h1><p>AI-powered civic road monitoring</p></div></div><span class="pill">● LIVE</span></div>
  <p class="subtitle">Road condition command centre · Asansol, West Bengal</p>
  <nav class="nav" id="nav">
   <button class="active" data-page="dashboard">Dashboard</button><button data-page="report">Report damage</button><button data-page="detection">AI detection</button><button data-page="clusters">Map & clusters</button><button data-page="priority">Repair priority</button><button data-page="admin">Admin panel</button>
@@ -88,25 +102,100 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width
 </section>
 
 <section id="admin" class="page hidden">
- <div class="pagehead"><div><h2>Administrator panel</h2><p>Review reports and update maintenance workflow.</p></div></div>
- <div class="card">
-  <label for="incidentSelect">Select incident</label><select id="incidentSelect"></select>
-  <label for="status">Workflow status</label><select id="status"><option>Reported</option><option>Verified</option><option>Assigned</option><option>In Progress</option><option>Resolved</option></select>
-  <label for="severity">Maintenance priority</label><select id="severity"><option>High</option><option>Medium</option><option>Low</option></select>
-  <button class="btn full" onclick="saveAdmin()">Save demo changes</button><div id="adminMessage"></div>
+ <div id="adminLoginView" class="admin-login-box">
+  <h2 style="margin:0 0 4px;font-size:21px">Admin Login</h2>
+  <p class="tiny" style="margin:0 0 12px">Enter administrator credentials to access the panel.</p>
+  <form onsubmit="loginAdmin(event)">
+   <label for="adminUser">Username</label>
+   <input id="adminUser" type="text" placeholder="Enter username" autocomplete="username" required>
+   <label for="adminPass">Password</label>
+   <input id="adminPass" type="password" placeholder="Enter password" autocomplete="current-password" required>
+   <button type="submit" class="btn full">Login</button>
+  </form>
+  <div id="adminLoginError"></div>
+  <div class="notice" style="margin:14px 0 0">Demo login: <b>admin</b> / <b>roadwatch123</b></div>
  </div>
- <div class="card"><h3>Important operational rule</h3><p class="tiny">AI confidence and bounding-box size are not engineering measurements of pothole depth or structural safety. Keep AI-estimated severity separate from inspector-verified severity and repair authorisation.</p></div>
+
+ <div id="adminPanelView" class="hidden">
+  <div class="pagehead">
+   <div><h2>Administrator panel</h2><p>Review reports and update maintenance workflow.</p></div>
+   <button type="button" class="btn secondary" onclick="logoutAdmin()">Log out</button>
+  </div>
+  <div class="card">
+   <label for="incidentSelect">Select incident</label>
+   <select id="incidentSelect" onchange="fillAdminDetails()"></select>
+   <div id="selectedIncidentPreview" class="inc-meta"></div>
+
+   <label for="status">Workflow status</label>
+   <select id="status"><option>Reported</option><option>Verified</option><option>Assigned</option><option>In Progress</option><option>Resolved</option></select>
+
+   <label for="severity">Maintenance priority</label>
+   <select id="severity"><option>High</option><option>Medium</option><option>Low</option></select>
+
+   <label for="trafficExposure">Traffic exposure</label>
+   <select id="trafficExposure"><option>High</option><option>Medium</option><option>Low</option></select>
+
+   <label for="roadImportance">Road importance</label>
+   <select id="roadImportance"><option>Arterial</option><option>Collector</option><option>Local</option></select>
+
+   <label class="check-row" for="vulnerableNearby">
+    <input id="vulnerableNearby" type="checkbox">
+    <span>School, hospital or other vulnerable road users nearby</span>
+   </label>
+
+   <button type="button" class="btn full" onclick="saveAdmin()">Save changes</button>
+   <div id="adminMessage"></div>
+  </div>
+
+  <div class="card">
+   <div class="row" style="margin-bottom:10px">
+    <h3 style="margin:0">All reports</h3>
+    <span class="tag" id="allReportsCount">19 reports</span>
+   </div>
+   <div class="reports-wrap">
+    <table class="reports-table">
+     <thead>
+      <tr><th>Photo</th><th>ID</th><th>Road</th><th>Defect</th><th>Status</th><th></th></tr>
+     </thead>
+     <tbody id="allReportsBody"></tbody>
+    </table>
+   </div>
+  </div>
+
+  <div class="card"><h3>Important operational rule</h3><p class="tiny">Photos and report counts are not engineering measurements of pothole depth or structural safety. Keep citizen-reported severity separate from inspector-verified severity and repair authorisation.</p></div>
+ </div>
 </section>
 </main>
 <footer class="footer">ROADWATCH · INTERACTIVE PROTOTYPE · DEMO DATA ONLY · v1.0</footer>
 </div>
 <script>
 const incidents=[
-{id:"RW-1042",road:"Burnpur Road",type:"Pothole",score:94,status:"Verified",level:"High",reports:5,confidence:94},
-{id:"RW-1038",road:"GT Road",type:"Alligator crack",score:89,status:"Reported",level:"High",reports:4,confidence:91},
-{id:"RW-1029",road:"Ushagram Road",type:"Longitudinal crack",score:72,status:"Assigned",level:"Medium",reports:3,confidence:88},
-{id:"RW-1021",road:"Court More Approach",type:"Pothole",score:91,status:"In Progress",level:"High",reports:6,confidence:96},
-{id:"RW-1016",road:"Chelidanga Road",type:"Transverse crack",score:43,status:"Reported",level:"Low",reports:1,confidence:83}
+{id:"RW-1042",road:"Burnpur Road",type:"Pothole",score:94,status:"Verified",level:"High",reports:5,confidence:94,traffic:"High",importance:"Arterial",vulnerable:true,coords:"23.67950, 86.91900"},
+{id:"RW-1038",road:"GT Road",type:"Alligator crack",score:89,status:"Reported",level:"High",reports:4,confidence:91,traffic:"High",importance:"Arterial",vulnerable:false,coords:"23.68600, 86.97500"},
+{id:"RW-1029",road:"Ushagram Road",type:"Longitudinal crack",score:72,status:"Assigned",level:"Medium",reports:3,confidence:88,traffic:"Medium",importance:"Local",vulnerable:false,coords:"23.67310, 86.95400"},
+{id:"RW-1021",road:"Court More Approach",type:"Pothole",score:91,status:"In Progress",level:"High",reports:6,confidence:96,traffic:"High",importance:"Collector",vulnerable:true,coords:"23.68900, 86.96600"},
+{id:"RW-1016",road:"Chelidanga Road",type:"Transverse crack",score:43,status:"Reported",level:"Low",reports:1,confidence:83,traffic:"Low",importance:"Local",vulnerable:false,coords:"23.68120, 86.94850"}
+];
+let allReports=[
+{id:"RW-1019",road:"Chelidanga Road",defect:"Transverse crack",status:"Reported"},
+{id:"RW-1018",road:"Court More Approach",defect:"Pothole",status:"In Progress"},
+{id:"RW-1017",road:"Court More Approach",defect:"Pothole",status:"In Progress"},
+{id:"RW-1016",road:"Court More Approach",defect:"Pothole",status:"In Progress"},
+{id:"RW-1015",road:"Court More Approach",defect:"Pothole",status:"In Progress"},
+{id:"RW-1014",road:"Court More Approach",defect:"Pothole",status:"In Progress"},
+{id:"RW-1013",road:"Court More Approach",defect:"Pothole",status:"In Progress"},
+{id:"RW-1012",road:"Ushagram Road",defect:"Longitudinal crack",status:"Assigned"},
+{id:"RW-1011",road:"Ushagram Road",defect:"Longitudinal crack",status:"Assigned"},
+{id:"RW-1010",road:"Ushagram Road",defect:"Longitudinal crack",status:"Assigned"},
+{id:"RW-1009",road:"GT Road",defect:"Alligator crack",status:"Reported"},
+{id:"RW-1008",road:"GT Road",defect:"Alligator crack",status:"Reported"},
+{id:"RW-1007",road:"GT Road",defect:"Alligator crack",status:"Reported"},
+{id:"RW-1006",road:"GT Road",defect:"Alligator crack",status:"Reported"},
+{id:"RW-1005",road:"Burnpur Road",defect:"Pothole",status:"Verified"},
+{id:"RW-1004",road:"Burnpur Road",defect:"Pothole",status:"Verified"},
+{id:"RW-1003",road:"Burnpur Road",defect:"Pothole",status:"Verified"},
+{id:"RW-1002",road:"Burnpur Road",defect:"Pothole",status:"Verified"},
+{id:"RW-1001",road:"Burnpur Road",defect:"Pothole",status:"Verified"}
 ];
 const demoClusters=[
  {id:"A",road:"Burnpur Road",reports:5,defect:"Pothole",lat:23.6795,lng:86.9190,area:"Asansol, West Bengal"},
@@ -114,6 +203,33 @@ const demoClusters=[
  {id:"C",road:"Ushagram Road",reports:3,defect:"Longitudinal crack",lat:23.6730,lng:86.9540,area:"Asansol, West Bengal"},
  {id:"D",road:"Court More Approach",reports:6,defect:"Pothole",lat:23.6890,lng:86.9660,area:"Asansol, West Bengal"}
 ];
+const ADMIN_USER="admin";
+const ADMIN_PASS="roadwatch123";
+function loginAdmin(e){
+ e.preventDefault();
+ const u=document.getElementById('adminUser').value.trim();
+ const p=document.getElementById('adminPass').value;
+ const err=document.getElementById('adminLoginError');
+ if(u===ADMIN_USER && p===ADMIN_PASS){
+  err.innerHTML='';
+  sessionStorage.setItem('rw_admin_auth','1');
+  document.getElementById('adminLoginView').classList.add('hidden');
+  document.getElementById('adminPanelView').classList.remove('hidden');
+ }else{
+  err.innerHTML='<div class="error-box">Invalid username or password. Use <b>admin</b> and <b>roadwatch123</b>.</div>';
+ }
+}
+function logoutAdmin(){
+ sessionStorage.removeItem('rw_admin_auth');
+ document.getElementById('adminPass').value='';
+ document.getElementById('adminLoginError').innerHTML='';
+ document.getElementById('adminPanelView').classList.add('hidden');
+ document.getElementById('adminLoginView').classList.remove('hidden');
+}
+if(sessionStorage.getItem('rw_admin_auth')==='1'){
+ document.getElementById('adminLoginView').classList.add('hidden');
+ document.getElementById('adminPanelView').classList.remove('hidden');
+}
 const clusterMap=document.getElementById('clusterMap');
 let selectedClusterId=null;
 function postClusterMapMessage(message){
@@ -126,11 +242,50 @@ clusterMap.addEventListener('load',()=>{
 });
 function badge(level){return `<span class="tag ${level.toLowerCase()}">${level}</span>`}
 function incidentCard(x){return `<div class="incident"><div class="row"><strong>${x.road}</strong>${badge(x.level)}</div><div class="tiny">${x.id} · ${x.type} · ${x.reports} nearby reports</div><div class="row tiny" style="margin-top:8px"><span>Priority score</span><b>${x.score}/100</b></div><div class="bar"><span style="width:${x.score}%"></span></div></div>`}
+function getSortedIncidents(){
+ return [...incidents].sort((a,b)=>b.score-a.score);
+}
+function fillAdminDetails(){
+ const sel=document.getElementById('incidentSelect');
+ if(!sel)return;
+ const sorted=getSortedIncidents();
+ const inc=sorted.find(a=>a.id===sel.value)||sorted[0];
+ if(!inc)return;
+ sel.value=inc.id;
+ document.getElementById('status').value=inc.status||'Reported';
+ document.getElementById('severity').value=inc.level||'Medium';
+ document.getElementById('trafficExposure').value=inc.traffic||'Medium';
+ document.getElementById('roadImportance').value=inc.importance||'Local';
+ document.getElementById('vulnerableNearby').checked=Boolean(inc.vulnerable);
+ document.getElementById('selectedIncidentPreview').innerHTML=`<div class="thumb-box">ROAD</div><div><div class="tiny" style="color:var(--ink);font-weight:600">${inc.type} · ${inc.coords||'23.67950, 86.91900'}</div><div class="tiny">Demo data · Priority ${inc.score}/100</div></div>`;
+}
+function renderAllReports(){
+ const body=document.getElementById('allReportsBody');
+ const countEl=document.getElementById('allReportsCount');
+ if(countEl)countEl.textContent=allReports.length+(allReports.length===1?' report':' reports');
+ if(!body)return;
+ if(!allReports.length){
+  body.innerHTML='<tr><td colspan="6" class="tiny" style="text-align:center;padding:16px">No reports available.</td></tr>';
+  return;
+ }
+ body.innerHTML=allReports.map(r=>`<tr><td><div class="thumb-box">ROAD</div></td><td><b>${r.id}</b></td><td>${r.road}</td><td>${r.defect}</td><td>${r.status}</td><td style="text-align:right"><button type="button" class="del-btn" onclick="deleteReport('${r.id}')">Delete</button></td></tr>`).join('');
+}
+function deleteReport(id){
+ allReports=allReports.filter(r=>r.id!==id);
+ renderAllReports();
+}
 function render(){
  document.getElementById('recent').innerHTML=incidents.slice(0,4).map(incidentCard).join('');
  document.getElementById('clusterList').innerHTML=demoClusters.map(c=>`<div class="incident" data-cluster="${c.id}" role="button" tabindex="0" aria-label="Show Cluster ${c.id} on map"><div class="row"><b>Cluster ${c.id} · ${c.road}</b><span class="tag">${c.reports} reports</span></div><div class="tiny">${c.defect} · Candidate duplicate group</div></div>`).join('');
- document.getElementById('priorityList').innerHTML=[...incidents].sort((a,b)=>b.score-a.score).map((x,i)=>`<div class="incident"><div class="row"><div><b>#${i+1} · ${x.road}</b><div class="tiny">${x.type}</div></div><strong style="font-size:22px">${x.score}</strong></div><div class="bar"><span style="width:${x.score}%"></span></div></div>`).join('');
- document.getElementById('incidentSelect').innerHTML=incidents.map(x=>`<option value="${x.id}">${x.id} · ${x.road}</option>`).join('');
+ const sorted=getSortedIncidents();
+ document.getElementById('priorityList').innerHTML=sorted.map((x,i)=>`<div class="incident"><div class="row"><div><b>#${i+1} · ${x.road}</b><div class="tiny">${x.type}</div></div><strong style="font-size:22px">${x.score}</strong></div><div class="bar"><span style="width:${x.score}%"></span></div></div>`).join('');
+ const prevSelected=document.getElementById('incidentSelect').value;
+ document.getElementById('incidentSelect').innerHTML=sorted.map(x=>`<option value="${x.id}">${x.id} · ${x.road}</option>`).join('');
+ if(prevSelected && sorted.some(x=>x.id===prevSelected)){
+  document.getElementById('incidentSelect').value=prevSelected;
+ }
+ fillAdminDetails();
+ renderAllReports();
 }
 function selectCluster(clusterId){
  if(!demoClusters.some(c=>c.id===clusterId))return;
@@ -158,7 +313,25 @@ document.getElementById('photo').addEventListener('change',e=>{const f=e.target.
 function getLocation(){const out=document.getElementById('gps');if(!navigator.geolocation){out.value='Geolocation unavailable';return}out.value='Requesting permission…';navigator.geolocation.getCurrentPosition(p=>out.value=p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5),()=>out.value='Permission denied · enter road location manually')}
 function submitReport(){const road=document.getElementById('road').value.trim();if(!road){alert('Please enter a road location.');return}const id='RW-DEMO-'+(1050+incidents.length);document.getElementById('reportMessage').innerHTML=`<div class="result"><b>✓ Demo report created</b><div class="tiny">Report ID: ${id}<br>${document.getElementById('defect').value} · ${road}<br>This record exists only in this browser session; no server submission occurred.</div></div>`;document.getElementById('statReports').textContent='129'}
 function runDetection(){const type=document.getElementById('testImage').value;const map={pothole:['D40 · Pothole',92.4],long:['D00 · Longitudinal crack',89.1],trans:['D10 · Transverse crack',86.7],alligator:['D20 · Alligator crack',94.2]};const r=map[type];document.getElementById('detectionResult').innerHTML=`<div class="result"><span class="tag">SIMULATED MODEL OUTPUT</span><h3 style="margin:10px 0 5px">${r[0]}</h3><div class="row"><span class="muted">Confidence score</span><b style="font-size:23px">${r[1]}%</b></div><div class="bar"><span style="width:${r[1]}%"></span></div><p class="tiny">One sample object detected. A real deployment must run the connected YOLO11 RDD2022 checkpoint against the uploaded image.</p></div>`}
-function saveAdmin(){const id=document.getElementById('incidentSelect').value;const x=incidents.find(a=>a.id===id);x.status=document.getElementById('status').value;x.level=document.getElementById('severity').value;document.getElementById('adminMessage').innerHTML=`<div class="result"><b>✓ Demo record updated</b><div class="tiny">${id} · ${x.status} · ${x.level} priority. This change is local to this browser session.</div></div>`;render()}
+function saveAdmin(){
+ const id=document.getElementById('incidentSelect').value;
+ const x=incidents.find(a=>a.id===id);
+ if(!x)return;
+ x.status=document.getElementById('status').value;
+ x.level=document.getElementById('severity').value;
+ x.traffic=document.getElementById('trafficExposure').value;
+ x.importance=document.getElementById('roadImportance').value;
+ x.vulnerable=document.getElementById('vulnerableNearby').checked;
+ const sevScore={High:30,Medium:20,Low:10}[x.level]||20;
+ const trafScore={High:20,Medium:13,Low:7}[x.traffic]||13;
+ const impScore={Arterial:20,Collector:14,Local:8}[x.importance]||10;
+ const vulnScore=x.vulnerable?15:5;
+ const confScore=Math.round((x.confidence||90)*0.15);
+ x.score=Math.min(100,sevScore+trafScore+impScore+vulnScore+confScore);
+ allReports.forEach(r=>{if(r.id===id)r.status=x.status;});
+ document.getElementById('adminMessage').innerHTML=`<div class="result"><b>✓ Changes saved</b><div class="tiny">${id} · ${x.status} · ${x.level} priority · Score ${x.score}/100.</div></div>`;
+ render();
+}
 render();
 </script>
 </body>
