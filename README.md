@@ -26,8 +26,13 @@ Upload the zip **without** `node_modules` (the host installs dependencies for it
 
 **Demo mode:** set `SEED_DEMO=true` and the app loads 19 sample reports (with placeholder photos) whenever its database is empty, so a demo always has data, even on hosts that reset storage. Remove them any time with the admin panel's Delete button or `npm run seed:clear`. A `render.yaml` is included for one-click Render deploys (New → Blueprint).
 
-Local test: `npm install && npm start` then open http://localhost:3000. On Windows, if `better-sqlite3` reports a `node-gyp` build error, install Visual Studio Build Tools with the **Desktop development with C++** workload and retry. Demo data: `npm run seed` (`npm run seed:clear` removes it).
+Local test: run `npm install && npm start`, then open http://localhost:3000 in any browser on this computer. On this Windows setup, you can double-click `start-roadwatch.bat`; it starts the Node server using the portable Node.js 22 runtime. To use VS Code Live Server, keep RoadWatch running on port 3000, then open `public/index.html` with Live Server; its localhost/127.0.0.1 API requests are allowed to reach the local backend. Do not use a `file://` URL. Camera and location permissions must be granted separately in each browser. If `better-sqlite3` reports a `node-gyp` build error, install Visual Studio Build Tools with the **Desktop development with C++** workload and retry. Demo data: `npm run seed` (`npm run seed:clear` removes it).
 Docker: `docker compose up -d --build` (data kept in the `roadwatch-data` volume).
+
+## Local AI detection
+The AI detection screen runs the trained checkpoint at `models/best.pt` through Python and Ultralytics. The checkpoint is already present in this local project; `.gitignore` excludes it from source control, so copy the file separately when setting up another computer. Install the inference dependencies with `python -m pip install -r requirements-ai.txt`. Windows Application Control may block the PyTorch runtime; do not disable or bypass that policy. Ask the device administrator to review the matching Code Integrity event through the supported policy process.
+
+The detector predicts RDD2022 damage classes and confidence. Severity is a rule-based suggestion, not a model prediction, and must be reviewed. GPS is read from the browser only after location permission is granted. To fill a readable road/area name, the server sends coordinates to OpenStreetMap's public Nominatim reverse-geocoding service; its use is cached and limited to at most one lookup per second. Review the [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/) before deployment and retain the displayed OpenStreetMap attribution. AI-detection reports are currently held in the browser session and are not submitted to the server report database.
 
 ## API summary
 Public: `GET /api/dashboard`, `POST /api/reports` (multipart: photo, defect, road, lat, lng, accuracy, source, notes), `GET /api/reports/:id/photo`, `GET /api/map`, `GET /api/priority`
@@ -36,4 +41,3 @@ Admin (Bearer token from `POST /api/admin/login`): `GET /api/admin/reports`, `PA
 ## Notes
 - Report submissions are rate-limited (20/hour/IP); login attempts 10 per 15 min/IP.
 - Admin tokens last 8 hours. Single shared admin password; add per-user accounts later if needed.
-- Not included (out of scope for this phase): AI detection screen.

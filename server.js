@@ -1,6 +1,8 @@
 'use strict';
 const path = require('path');
+const fs = require('fs');
 const crypto = require('crypto');
+const { spawn } = require('child_process');
 const express = require('express');
 const multer = require('multer');
 const sharp = require('sharp');
@@ -10,6 +12,63 @@ const PORT = process.env.PORT || 3000;
 const CLUSTER_RADIUS_M = Number(process.env.CLUSTER_RADIUS_M) || 60;
 const PHOTO_LIMIT = 1024 * 1024 - 1;      // hard limit: strictly below 1 MB
 const PHOTO_TARGET = 900 * 1024;          // compression target
+const AI_MODEL_PATH = process.env.ROADWATCH_AI_MODEL || path.join(__dirname, 'models', 'best.pt');
+const AI_SCRIPT_PATH = path.join(__dirname, 'ai_detect.py');
+const PYTHON = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+const geocodeCache = new Map();
+let nextGeocodeRequestAt = 0;
+
+function runAiDetection(image) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(PYTHON, [AI_SCRIPT_PATH, AI_MODEL_PATH], { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
+    let stdout = '', stderr = '', settled = false;
+    const finish = (err, result) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (err) reject(err);
+      else resolve(result);
+    };
+    const timer = setTimeout(() => {
+      child.kill();
+      const err = new Error('AI inference timed out.');
+      err.code = 'AI_TIMEOUT';
+      finish(err);
+    }, 120000);
+
+    child.stdout.on('data', chunk => {
+      stdout += chunk.toString();
+      if (stdout.length > 1024 * 1024) {
+        child.kill();
+        const err = new Error('AI inference returned too much data.');
+        err.code = 'AI_OUTPUT_LIMIT';
+        finish(err);
+      }
+    });
+    child.stderr.on('data', chunk => { if (stderr.length < 8192) stderr += chunk.toString(); });
+    child.stdin.on('error', err => finish(err));
+    child.on('error', err => {
+      err.code = err.code === 'ENOENT' ? 'AI_RUNTIME_NOT_FOUND' : 'AI_PROCESS_ERROR';
+      finish(err);
+    });
+    child.on('close', code => {
+      if (settled) return;
+      if (code !== 0) {
+        const err = new Error(stderr.trim() || `AI inference exited with code ${code}.`);
+        err.code = stderr.includes('AI_RUNTIME_DEPENDENCY') ? 'AI_DEPENDENCY_MISSING' : 'AI_INFERENCE_FAILED';
+        finish(err);
+        return;
+      }
+      try { finish(null, JSON.parse(stdout)); }
+      catch (err) {
+        err.message = `AI inference returned invalid output: ${err.message}`;
+        err.code = 'AI_INVALID_OUTPUT';
+        finish(err);
+      }
+    });
+    child.stdin.end(image);
+  });
+}
 
 const STATUSES = ['Reported', 'Verified', 'Assigned', 'In Progress', 'Resolved'];
 const LEVELS = ['High', 'Medium', 'Low'];
@@ -133,11 +192,106 @@ app.set('trust proxy', 1);
 app.disable('x-powered-by');
 app.use(express.json({ limit: '10kb' }));
 app.use((req, res, next) => { res.set('X-Content-Type-Options', 'nosniff'); next(); });
+app.use('/api', (req, res, next) => {
+  const origin = req.get('origin');
+  if (!origin) return next();
+
+  let url;
+  try { url = new URL(origin); }
+  catch { return res.status(403).json({ error: 'Request origin is not allowed.' }); }
+
+  const hostname = url.hostname.replace(/^\[|\]$/g, '');
+  const isLoopback = ['localhost', '127.0.0.1', '::1'].includes(hostname);
+  const isSameOrigin = origin === `${req.protocol}://${req.get('host')}`;
+  if (!isSameOrigin && (url.protocol !== 'http:' || !isLoopback)) {
+    return res.status(403).json({ error: 'Cross-origin API requests are not allowed.' });
+  }
+
+  if (!isSameOrigin) {
+    res.set('Access-Control-Allow-Origin', origin);
+    res.vary('Origin');
+    res.set('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS');
+    res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  }
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
 
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 15 * 1024 * 1024, files: 1 } });
 const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
+
+app.get('/api/geocode', limit(20, 3600e3), wrap(async (req, res) => {
+  const lat = Number(req.query.lat), lon = Number(req.query.lon);
+  if (!Number.isFinite(lat) || Math.abs(lat) > 90 || !Number.isFinite(lon) || Math.abs(lon) > 180) {
+    return res.status(400).json({ error: 'Provide valid latitude and longitude coordinates.' });
+  }
+
+  const key = `${lat.toFixed(5)},${lon.toFixed(5)}`;
+  if (geocodeCache.has(key)) return res.json({ location: geocodeCache.get(key) });
+
+  const scheduledAt = Math.max(Date.now(), nextGeocodeRequestAt);
+  nextGeocodeRequestAt = scheduledAt + 1100;
+  if (scheduledAt > Date.now()) await new Promise(resolve => setTimeout(resolve, scheduledAt - Date.now()));
+
+  try {
+    const url = new URL('https://nominatim.openstreetmap.org/reverse');
+    url.search = new URLSearchParams({
+      format: 'jsonv2',
+      lat: String(lat),
+      lon: String(lon),
+      zoom: '18',
+      addressdetails: '1',
+    }).toString();
+    const response = await fetch(url, {
+      headers: {
+        'User-Agent': 'RoadWatch/1.0 (local road damage reporting application)',
+        'Accept-Language': 'en',
+      },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!response.ok) throw new Error(`OpenStreetMap reverse geocoder returned HTTP ${response.status}.`);
+    const result = await response.json();
+    const address = result.address || {};
+    const parts = [
+      address.road || address.pedestrian || address.path,
+      address.neighbourhood || address.suburb || address.village || address.town || address.city || address.county,
+      address.state,
+      address.postcode,
+    ].filter(Boolean);
+    const location = [...new Set(parts)].join(', ') || result.display_name;
+    if (typeof location !== 'string' || !location.trim()) throw new Error('OpenStreetMap returned no address for these coordinates.');
+
+    geocodeCache.set(key, location);
+    if (geocodeCache.size > 2000) geocodeCache.clear();
+    res.json({ location });
+  } catch (error) {
+    console.error('Reverse geocoding failed:', error.message);
+    res.status(502).json({ error: 'Could not look up a street or area name. GPS coordinates are still available.' });
+  }
+}));
+
+app.post('/api/detect', limit(10, 3600e3), upload.single('image'), wrap(async (req, res) => {
+  if (!fs.existsSync(AI_MODEL_PATH)) return res.status(503).json({ error: 'AI model not found. Place best.pt in the models folder.' });
+  if (!req.file) return res.status(400).json({ error: 'Choose or capture an image first.' });
+  if (!req.file.mimetype.startsWith('image/')) return res.status(415).json({ error: 'Upload a valid image.' });
+  try { await sharp(req.file.buffer).metadata(); }
+  catch { return res.status(422).json({ error: 'The uploaded file is not a usable image.' }); }
+
+  try {
+    res.json(await runAiDetection(req.file.buffer));
+  } catch (err) {
+    console.error('Road damage inference failed:', err);
+    if (err.code === 'AI_RUNTIME_NOT_FOUND') return res.status(503).json({ error: `Python was not found. Configure the PYTHON environment variable (currently "${PYTHON}").` });
+    if (err.code === 'AI_DEPENDENCY_MISSING') return res.status(503).json({ error: 'AI packages are missing. Run: python -m pip install -r requirements-ai.txt' });
+    if (err.code === 'AI_TIMEOUT') return res.status(504).json({ error: 'AI inference timed out. Try a smaller image.' });
+    if (/torch_python\.dll|WinError 4551/i.test(err.message)) {
+      return res.status(503).json({ error: 'Windows Application Control blocked the PyTorch runtime. Ask your administrator to review the matching Code Integrity event; do not disable the policy.' });
+    }
+    res.status(500).json({ error: 'AI inference failed. Check the server console for details.' });
+  }
+}));
 
 app.get('/api/dashboard', (req, res) => {
   const total = db.prepare('SELECT COUNT(*) c FROM reports').get().c;
